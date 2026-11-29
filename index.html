@@ -1,289 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ozentimeAV | Protection that works</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --bg: #f8fafc;
-      --card: #ffffff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Inter, "Segoe UI", sans-serif;
-      background: #f4f7fb;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(226,232,240,0.8);
-    }
-    .nav {
-      max-width: 1120px; margin: 0 auto; padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
-    .logo .mark {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: var(--blue); color: #fff;
-      display: grid; place-items: center; font-size: 14px;
-    }
-    nav { display: flex; align-items: center; gap: 28px; color: #334155; font-weight: 500; font-size: 15px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--blue); color: #fff; font-weight: 600;
-      border-radius: 10px; padding: 12px 18px; border: 0;
-    }
-    .btn:hover { background: var(--blue-dark); }
-    .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn.soft { background: #e8eefc; color: var(--blue-dark); }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .hero {
-      padding: 72px 0 40px;
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
-    }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #eef2ff; color: #3730a3; border-radius: 999px;
-      padding: 6px 12px; font-size: 13px; font-weight: 600; margin-bottom: 18px;
-    }
-    h1 { font-size: 56px; line-height: 1.05; letter-spacing: -1.2px; margin-bottom: 16px; }
-    h1 span { color: var(--blue); display: block; }
-    .lead { color: var(--muted); font-size: 18px; max-width: 520px; margin-bottom: 24px; }
-    .cta { display: flex; gap: 12px; margin-bottom: 18px; }
-    .checks { display: flex; gap: 16px; color: #334155; font-size: 14px; }
-    .checks span { color: var(--blue); font-weight: 700; margin-right: 4px; }
-    .preview {
-      position: relative;
-      background: #fff; border-radius: 22px; padding: 18px;
-      box-shadow: 0 30px 80px rgba(37,99,235,0.12);
-    }
-    .preview img { width: 100%; border-radius: 14px; display: block; background: #0f172a; }
-    .chip {
-      position: absolute; background: #fff; border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
-      padding: 10px 12px; font-size: 13px; font-weight: 600;
-    }
-    .chip.top { top: 18px; right: -8px; }
-    .chip.bot { left: -10px; bottom: 40px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    .section { padding: 70px 0; text-align: center; }
-    .kicker { color: var(--blue); font-size: 12px; letter-spacing: 1.4px; font-weight: 700; margin-bottom: 10px; }
-    h2 { font-size: 40px; letter-spacing: -0.6px; margin-bottom: 10px; }
-    .sub { color: var(--muted); margin-bottom: 32px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px;
-      box-shadow: 0 8px 24px rgba(15,23,42,0.04);
-    }
-    .icon {
-      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
-      background: #eef2ff; color: var(--blue); margin-bottom: 14px; font-weight: 800;
-    }
-    .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; text-align: left; max-width: 760px; margin: 0 auto; }
-    .plan { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; position: relative; }
-    .plan.rec { border: 2px solid var(--blue); box-shadow: 0 16px 40px rgba(37,99,235,0.12); }
-    .badge {
-      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
-      border-radius: 999px; padding: 4px 10px;
-    }
-    .plan h3 { font-size: 28px; margin: 8px 0 4px; }
-    .price { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-    .plan ul { list-style: none; margin: 16px 0 20px; }
-    .plan li { padding: 6px 0; color: #334155; }
-    .plan .btn { width: 100%; justify-content: center; }
-    .file { font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .banner {
-      background: linear-gradient(90deg, #1d4ed8, #2563eb);
-      color: #fff; border-radius: 22px; padding: 36px 40px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    }
-    .banner h3 { font-size: 32px; margin: 6px 0; }
-    .banner .btn { background: #fff; color: var(--blue-dark); }
-    footer {
-      margin-top: 50px; background: #fff; border-top: 1px solid var(--line);
-      padding: 22px 0 40px;
-    }
-    .foot {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      color: var(--muted); font-size: 14px;
-    }
-    .policy-wrap { margin-top: 28px; }
-    .policy-btn {
-      width: 100%; text-align: left; background: #fff; border: 1px solid var(--line);
-      border-radius: 16px; padding: 18px 20px; font-size: 16px; font-weight: 700;
-      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    }
-    .policy {
-      display: none; background: #fff; border: 1px solid var(--line); border-top: 0;
-      border-radius: 0 0 16px 16px; padding: 8px 22px 22px; text-align: left; color: #334155;
-    }
-    .policy.open { display: block; }
-    .policy h4 { margin: 16px 0 6px; color: var(--ink); }
-    .policy a { color: var(--blue); }
-    @media (max-width: 900px) {
-      .hero, .grid, .plans { grid-template-columns: 1fr; }
-      h1 { font-size: 40px; }
-      nav .hide { display: none; }
-      .banner { flex-direction: column; align-items: flex-start; }
-      .foot { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OzentimeAV — lightweight, straightforward antivirus protection for everyday computing.">
+<title>OzentimeAV — Security. Without the weight.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b12;--bg2:#0d1220;--panel:#111827;--panel2:#151e30;--text:#f3f6fc;--muted:#a4afc2;--line:rgba(255,255,255,.10);--blue:#5b8cff;--cyan:#77d7ff;--green:#68e0a4;--max:1160px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(8,11,18,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px;font-size:19px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#6e9dff,#315be4);display:grid;place-items:center;color:white;font-size:17px;box-shadow:0 8px 26px rgba(73,117,255,.28)}nav{display:flex;align-items:center;gap:27px;color:#c5cfdf;font-size:14px;font-weight:600}nav a:not(.btn):hover{color:white}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:1px solid transparent;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#6d98ff,#4672ef);color:white;font-weight:700;box-shadow:0 8px 26px rgba(68,112,241,.2);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:rgba(255,255,255,.04);border-color:var(--line);box-shadow:none;color:var(--text)}.btn.small{padding:10px 15px}
+.hero{padding:92px 0 80px;display:grid;grid-template-columns:1.08fr .92fr;gap:58px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(119,215,255,.2);background:rgba(119,215,255,.06);color:#b7eaff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:22px}.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}h1{font-size:clamp(44px,6vw,72px);line-height:1.06;letter-spacing:-3px;font-weight:800;margin-bottom:22px}h1 .accent{background:linear-gradient(100deg,#83b3ff,#6de1ff);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;color:var(--muted);max-width:570px;margin-bottom:29px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}.proof{display:flex;flex-wrap:wrap;gap:17px;color:#b9c4d6;font-size:13px}.proof span{display:flex;align-items:center;gap:7px}.tick{color:var(--green);font-weight:900}
+.visual{position:relative;min-height:390px;display:grid;place-items:center}.glow{position:absolute;width:360px;height:360px;background:radial-gradient(circle,rgba(75,118,255,.25),transparent 68%);filter:blur(18px)}.mock{position:relative;width:min(100%,480px);padding:15px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.15);border-radius:25px;box-shadow:0 35px 90px rgba(0,0,0,.42);transform:rotate(1deg)}.mock img{display:block;width:100%;border-radius:15px;min-height:230px;object-fit:contain;background:#101827}.mock-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 5px 3px;color:#c6d2e5;font-size:12px}.status{display:flex;align-items:center;gap:7px;color:#a5f3c7;font-weight:700}.float{position:absolute;background:#111b2b;border:1px solid rgba(255,255,255,.12);padding:12px 15px;border-radius:14px;box-shadow:0 18px 45px rgba(0,0,0,.35);font-size:13px;font-weight:700}.float.top{right:-10px;top:22px}.float.bottom{left:-16px;bottom:28px}.float small{display:block;color:var(--muted);font-weight:500;margin-top:2px}.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:var(--green);margin-right:7px}
+.section{padding:82px 0}.center{text-align:center}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800;color:var(--cyan);margin-bottom:12px}.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1.5px;line-height:1.15;margin-bottom:13px}.sub{color:var(--muted);max-width:680px;margin:0 auto 38px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;text-align:left}.card{background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:19px;padding:26px;transition:.2s}.card:hover{border-color:rgba(115,164,255,.35);transform:translateY(-3px)}.icon{width:44px;height:44px;border-radius:13px;background:rgba(91,140,255,.13);border:1px solid rgba(91,140,255,.18);display:grid;place-items:center;font-size:19px;margin-bottom:17px}.card h3{font-size:18px;margin-bottom:9px}.card p{color:var(--muted);font-size:14px}
+.download-section{background:linear-gradient(180deg,transparent,rgba(24,37,65,.35),transparent)}.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:860px;margin:auto;text-align:left}.plan{position:relative;border:1px solid var(--line);border-radius:23px;padding:30px;background:linear-gradient(160deg,#121a2a,#0d1421)}.plan.featured{border-color:rgba(104,146,255,.65);box-shadow:0 20px 60px rgba(45,87,201,.13)}.plan-label{font-size:12px;color:var(--cyan);letter-spacing:1.3px;font-weight:800}.plan h3{font-size:29px;margin:8px 0 4px}.price{font-size:24px;font-weight:800;margin-bottom:12px}.plan p{color:var(--muted);font-size:14px}.plan ul{list-style:none;margin:20px 0 24px}.plan li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#d5deec;font-size:14px}.plan li:before{content:'✓';color:var(--green);font-weight:900;margin-right:10px}.plan .btn{width:100%}.plan .btn.secondary{margin-top:11px}.file{font-size:12px;color:#8391a8;margin-top:12px;text-align:center;word-break:break-word}.ribbon{position:absolute;top:-13px;right:24px;background:#5c85ff;color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:999px}
+.about-panel{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;border:1px solid var(--line);border-radius:25px;padding:36px;background:radial-gradient(circle at 10% 0%,rgba(64,108,230,.15),transparent 45%),#101725}.about-panel h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.2;margin-bottom:14px}.about-panel p{color:var(--muted)}.about-points{display:grid;gap:12px}.point{display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.point .icon{margin:0;flex-shrink:0}.point h3{font-size:15px;margin-bottom:3px}.point p{font-size:13px}
+.policy-wrap{margin:30px 0 50px}.policy-btn{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;background:#101725;color:var(--text);border:1px solid var(--line);border-radius:15px;padding:18px 20px;font-weight:700;cursor:pointer}.policy{display:none;border:1px solid var(--line);border-top:0;border-radius:0 0 15px 15px;padding:22px;background:#0e1522;color:var(--muted);font-size:14px}.policy.open{display:block}.policy h4{color:var(--text);margin:16px 0 5px}.policy h4:first-child{margin-top:0}.policy a{color:var(--cyan);text-decoration:underline}footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot-links{display:flex;gap:16px;flex-wrap:wrap}.foot a:hover{color:white}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding-top:65px}.visual{min-height:340px}.features{grid-template-columns:1fr 1fr}.about-panel{grid-template-columns:1fr}.float.top{right:0}.float.bottom{left:0}nav{gap:17px}}
+@media(max-width:640px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{min-height:65px}nav .hide{display:none}.logo{font-size:17px}.hero{padding:50px 0 55px}h1{letter-spacing:-2px;font-size:44px}.lead{font-size:16px}.actions .btn{width:100%}.visual{min-height:280px}.mock{padding:10px}.float{font-size:11px;padding:9px 11px}.float.top{top:0}.float.bottom{bottom:0}.section{padding:60px 0}.features,.plans{grid-template-columns:1fr}.plan{padding:25px}.about-panel{padding:24px}.foot{flex-direction:column;align-items:flex-start}.proof{gap:10px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="logo" href="#top"><span class="mark">✓</span> ozentimeAV</a>
-      <nav>
-        <a class="hide" href="#features">Protection</a>
-        <a class="hide" href="#plans">Plans</a>
-        <a class="hide" href="#about">About</a>
-        <a class="hide" href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Space</a>
-        <a class="btn" href="#plans">Get protected</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap" id="top">
-    <section class="hero">
-      <div>
-        <div class="pill">✓ Security that stays out of your way</div>
-        <h1>Protection that works.<span>Peace of mind that lasts.</span></h1>
-        <p class="lead">Simple, lightweight antivirus protection built to keep your computer safe without slowing it down.</p>
-        <div class="cta">
-          <a class="btn" href="#plans">Choose your protection →</a>
-          <a class="btn ghost" href="#about">See how it works</a>
-        </div>
-        <div class="checks"><span>✓</span> Lightweight &nbsp; <span>✓</span> Easy to use &nbsp; <span>✓</span> Windows and Linux</div>
-      </div>
-      <div class="preview">
-        <img src="ozentimegui.png" alt="ozentimeAV protection screen">
-        <div class="chip top"><span class="dot" style="background:#22c55e"></span> Real-time protection<br><span style="font-weight:500;color:#64748b">Active now</span></div>
-        <div class="chip bot"><span class="dot" style="background:#2563eb"></span> System impact<br><span style="font-weight:500;color:#64748b">Low</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="kicker">QUIETLY POWERFUL</div>
-      <h2>Security without the complexity</h2>
-      <p class="sub">Everything you need to stay protected, with none of the clutter you don't.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">✓</div>
-          <h3>Always watching</h3>
-          <p>Continuous protection helps identify suspicious files before they can cause harm.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⚡</div>
-          <h3>Remarkably light</h3>
-          <p>Efficient scanning keeps OzentimeAV quick, responsive, and easy on your system.</p>
-        </article>
-        <article class="card">
-          <div class="icon">◇</div>
-          <h3>Simple by design</h3>
-          <p>Clear controls and straightforward statuses make staying secure effortless.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="plans">
-      <div class="kicker">CHOOSE YOUR PROTECTION</div>
-      <h2>One less thing to worry about</h2>
-      <p class="sub">Pick the edition that fits your PC. Both are free.</p>
-      <div class="plans">
-        <article class="plan">
-          <div class="kicker">ESSENTIAL PROTECTION</div>
-          <h3>Standard</h3>
-          <div class="price">Free</div>
-          <p>1.5 Pro. User-mode heuristic scanner for older hardware and low resource use.</p>
-          <ul>
-            <li>File and process scanning</li>
-            <li>Heuristic checks</li>
-            <li>Threat file deletion</li>
-          </ul>
-          <a class="btn" href="ozentime_download/ozentime1.5pro.exe" download>Download Standard →</a>
-          <div class="file">ozentime1.5pro.exe</div>
-        </article>
-        <article class="plan rec">
-          <span class="badge">RECOMMENDED</span>
-          <div class="kicker">MOST POPULAR</div>
-          <h3>Pro</h3>
-          <div class="price">Free</div>
-          <p>2.0. Updated on 27/10/2026. Windows 7–11 and all Linux distros.</p>
-          <ul>
-            <li>Everything in Standard</li>
-            <li>AI engine</li>
-            <li>VPN, not encrypted</li>
-            <li>Protection from start</li>
-          </ul>
-          <a class="btn" href="ozentime_download/OzentimeAV.exe" download>Download Pro →</a>
-          <a class="btn ghost" href="ozentime_download/OzentimeUpdater.exe" download style="margin-top:10px;width:100%;justify-content:center;">Download updater</a>
-          <div class="file">OzentimeAV.exe · OzentimeUpdater.exe</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="banner">
-        <div>
-          <div class="kicker" style="color:#dbeafe">READY WHEN YOU ARE</div>
-          <h3>Make your computer feel safe again.</h3>
-          <p>Download OzentimeAV and add a quiet, dependable layer of protection to your day.</p>
-        </div>
-        <a class="btn" href="#plans">View protection plans →</a>
-      </div>
-    </section>
-
-    <section class="policy-wrap" id="policy">
-      <button class="policy-btn" id="policyBtn" type="button">
-        Privacy & download policy <span id="arrow">+</span>
-      </button>
-      <div class="policy" id="policyBox">
-        <h4>Your privacy</h4>
-        <p>OzentimeAV does not steal your data or privacy in any way. We respect your privacy and your data, and we want to keep it safe.</p>
-        <h4>What we do on your PC</h4>
-        <p>We keep publishing new versions through the official updater.</p>
-        <h4>Do not modify or fake OzentimeAV</h4>
-        <p>The antivirus should not be modified, and it should not be given out in unauthorized ways. Any user who does this, or who fakes OzentimeAV, will be dealt with by OSL (Ozentime Security Labs) through legal court.</p>
-        <h4>Download only from this site</h4>
-        <p>With all due respect, users should only download our software from this official website, not from any other website trying to mimic us. If you find any such website, please contact us at <a href="mailto:ozentimeozen@gmail.com">ozentimeozen@gmail.com</a>.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <a class="logo" href="#top"><span class="mark">✓</span> ozentimeAV</a>
-      <span>Lightweight protection for everyday peace of mind.</span>
-      <span>
-        <a href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Ozentime Space Operation</a>
-        · © 2026 OzentimeAV
-      </span>
-    </div>
-  </footer>
-
-  <script>
-    const btn = document.getElementById("policyBtn");
-    const box = document.getElementById("policyBox");
-    const arrow = document.getElementById("arrow");
-    btn.addEventListener("click", function () {
-      const open = box.classList.toggle("open");
-      arrow.textContent = open ? "−" : "+";
-    });
-  </script>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="mark">◈</span> OzentimeAV</a>
+<nav><a class="hide" href="#features">Protection</a><a class="hide" href="#downloads">Downloads</a><a class="hide" href="#about">Our approach</a><a class="hide" href="#trust">Transparency</a><a class="hide" href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Space</a><a class="btn small" href="#downloads">Download</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="pulse"></span> Security designed to stay out of your way</div>
+<h1>Security.<br><span class="accent">Without the weight.</span></h1>
+<p class="lead">Antivirus protection should protect your computer—not turn it into a computer that struggles. OzentimeAV is built around lightweight design, simplicity and everyday protection.</p>
+<div class="actions"><a class="btn" href="#downloads">Explore downloads <span>→</span></a><a class="btn secondary" href="#about">Our philosophy</a></div>
+<div class="proof"><span><b class="tick">✓</b> Lightweight design</span><span><b class="tick">✓</b> Straightforward controls</span><span><b class="tick">✓</b> Windows & Linux support*</span></div>
+</div>
+<div class="visual"><div class="glow"></div><div class="mock"><img src="ozentimegui.png" alt="OzentimeAV application interface" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#101b31,#18294a)';this.parentElement.style.minHeight='260px';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.insertAdjacentHTML('beforeend','<div style=\'padding:50px 20px;text-align:center;color:#c9d8f5\'><div style=\'font-size:48px;margin-bottom:15px\'>◈</div><strong>OzentimeAV</strong><div style=\'font-size:13px;margin-top:8px;color:#92a6c8\'>Your product screenshot goes here</div></div>')"><div class="mock-caption"><span>OzentimeAV</span><span class="status"><span class="dot"></span>Product preview</span></div></div><div class="float top"><span class="dot"></span>Designed to be lightweight<small>Less unnecessary complexity</small></div><div class="float bottom">Simple by design<small>Protection without the clutter</small></div></div>
+</section>
+<section class="section center" id="features"><div class="tag">The Ozentime approach</div><h2>Protection without the complexity.</h2><p class="sub">A focused approach to antivirus: practical protection features, a straightforward experience, and a product that aims to respect your system's resources.</p>
+<div class="features">
+<article class="card"><div class="icon">◉</div><h3>Protection that stays alert</h3><p>Scanning and monitoring features designed to help identify suspicious files and activity.</p></article>
+<article class="card"><div class="icon">ϟ</div><h3>Lightweight by design</h3><p>OzentimeAV puts a focus on keeping the product lean and avoiding unnecessary software overhead.</p></article>
+<article class="card"><div class="icon">◇</div><h3>Simple to use</h3><p>Clear controls and a straightforward experience, so security doesn't need to feel complicated.</p></article>
+</div></section>
+<section class="section download-section center" id="downloads"><div class="tag">Get OzentimeAV</div><h2>Choose your edition.</h2><p class="sub">Both editions are currently offered free. Review the edition details before downloading.</p>
+<div class="plans">
+<article class="plan"><div class="plan-label">ESSENTIAL PROTECTION</div><h3>Standard</h3><div class="price">Free</div><p>Version 1.5 Pro. A user-mode heuristic scanner focused on essential scanning features and resource-conscious use.</p><ul><li>File and process scanning</li><li>Heuristic checks</li><li>Threat file deletion</li></ul><a class="btn" href="ozentime_download/ozentime1.5pro.exe" download>Download Standard →</a><div class="file">ozentime1.5pro.exe</div></article>
+<article class="plan featured"><span class="ribbon">FEATURE-RICH EDITION</span><div class="plan-label">ADDITIONAL FEATURES</div><h3>Pro</h3><div class="price">Free</div><p>Version 2.0 · Updated 27 October 2026. Listed support: Windows 7–11 and Linux distributions.</p><ul><li>Everything in Standard</li><li>AI engine</li><li>VPN utility (not encrypted)</li><li>Protection from start*</li></ul><a class="btn" href="ozentime_download/OzentimeAV.exe" download>Download Pro →</a><a class="btn secondary" href="ozentime_download/OzentimeUpdater.exe" download>Download updater</a><div class="file">OzentimeAV.exe · OzentimeUpdater.exe</div></article>
+</div><p style="color:var(--muted);font-size:12px;margin-top:22px">*Please verify operating-system compatibility and feature availability in the release notes. Feature descriptions are provided by OzentimeAV.</p></section>
+<section class="section" id="about"><div class="about-panel"><div><div class="tag">Our philosophy</div><h2>We believe security software shouldn't become the problem.</h2><p>OzentimeAV is built around a simple idea: useful protection should be approachable, focused and mindful of the system it runs on. Our goal is to make reliable protection affordable and accessible to everyone—not just users who can afford expensive security software. We believe security should not be a luxury. We aim to keep OzentimeAV lean, understandable and approachable, without unnecessary complexity or barriers to protection.</p></div><div class="about-points"><div class="point"><div class="icon">ϟ</div><div><h3>Keep it lean</h3><p>We value a small footprint and a focused product over unnecessary extras.</p></div></div><div class="point"><div class="icon">◎</div><div><h3>Keep it understandable</h3><p>Security controls and information should be clear rather than overwhelming.</p></div></div><div class="point"><div class="icon">◇</div><div><h3>Trust through transparency</h3><p>We want users to know where they get the software and how updates are delivered.</p></div></div></div></div></section>
+<section class="section" id="trust"><div class="tag">Trust &amp; transparency</div><h2>Trust should be earned—not demanded.</h2><p class="sub">We want users to make informed decisions about the software they install. Our commitment is to be open about OzentimeAV, its downloads, its capabilities and its limitations.</p><div class="features"><article class="card"><div class="icon">↓</div><h3>Official downloads</h3><p>Download OzentimeAV and its updates through our official website. We encourage users to verify that they are getting authentic releases.</p></article><article class="card"><div class="icon">◌</div><h3>Honest about features</h3><p>We aim to describe what the product does clearly, without inflated claims, invented statistics or promises of perfect protection.</p></article><article class="card"><div class="icon">▤</div><h3>Evidence over claims</h3><p>As independent testing and verification become available, we intend to share the results transparently—including the context and limitations of those tests.</p></article><article class="card"><div class="icon">⌁</div><h3>Privacy clarity</h3><p>We want users to understand what information the software may collect, store or transmit. Consult our privacy information or contact us if something is unclear.</p></article><article class="card"><div class="icon">⚙</div><h3>Understand the product</h3><p>Release notes and product information should help users understand changes, compatibility and features before installing or updating.</p></article><article class="card"><div class="icon">✉</div><h3>Questions? Talk to us.</h3><p>We welcome questions, feedback and concerns. Contact us at <a href="mailto:ozentimeozen@gmail.com" style="color:var(--cyan);text-decoration:underline">ozentimeozen@gmail.com</a>.</p></article></div></section>
+<section class="policy-wrap" id="policy"><button class="policy-btn" id="policyBtn" type="button" aria-expanded="false">Privacy & download policy <span id="arrow">＋</span></button><div class="policy" id="policyBox"><h4>Your privacy</h4><p>OzentimeAV states that it respects user privacy. For questions about what information the software collects, stores or transmits, contact us directly for clarification.</p><h4>Updates</h4><p>New versions are published through the official website and updater where applicable. Review release information before updating.</p><h4>Authenticity and unauthorized copies</h4><p>Please do not modify or redistribute OzentimeAV without authorization. We reserve our rights concerning unauthorized copies and impersonation, subject to applicable law.</p><h4>Download from the official website</h4><p>For your safety, use the official website to download OzentimeAV. If you encounter a website impersonating OzentimeAV, please contact <a href="mailto:ozentimeozen@gmail.com">ozentimeozen@gmail.com</a>.</p></div></section>
+</main>
+<footer><div class="wrap foot"><a class="logo" href="#top"><span class="mark">◈</span> OzentimeAV</a><span>Lightweight protection for everyday computing.</span><div class="foot-links"><a href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Ozentime Space Operation</a><a href="#policy">Privacy & policy</a></div><span>© 2026 OzentimeAV</span></div></footer>
+<script>
+const policyBtn=document.getElementById('policyBtn'),policyBox=document.getElementById('policyBox'),arrow=document.getElementById('arrow');policyBtn.addEventListener('click',()=>{const open=policyBox.classList.toggle('open');arrow.textContent=open?'−':'＋';policyBtn.setAttribute('aria-expanded',String(open));});
+</script>
 </body>
 </html>
