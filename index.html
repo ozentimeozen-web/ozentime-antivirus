@@ -33,12 +33,38 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .btn{cursor:pointer}.btn:active{transform:scale(.98)}.card,.plan,.mock{transform-style:preserve-3d}.card:hover{box-shadow:0 16px 45px rgba(57,104,240,.12)}
 /* Animated Ozentime blue-O brand moment */
 .brand-motion-section{padding:58px 0 72px;text-align:center;overflow:hidden}.brand-motion{width:190px;height:190px;margin:26px auto 22px;position:relative;display:grid;place-items:center}.brand-o{width:118px;height:118px;border-radius:50%;border:15px solid transparent;background:linear-gradient(#080b12,#080b12) padding-box,linear-gradient(135deg,#85b8ff,#3264ed,#70dfff) border-box;position:relative;filter:drop-shadow(0 0 22px rgba(74,126,255,.42));animation:brandFloat 4s ease-in-out infinite,brandGlow 3.5s ease-in-out infinite}.brand-o:before{content:'';position:absolute;inset:-26px;border-radius:50%;border:1px solid rgba(91,140,255,.23);animation:brandRing 12s linear infinite}.brand-o:after{content:'';position:absolute;inset:-44px;border-radius:50%;border:1px dashed rgba(119,215,255,.22);animation:brandRing 20s linear infinite reverse}.brand-spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#7be0ff;box-shadow:0 0 18px #7be0ff;top:18px;right:26px;animation:sparkOrbit 6s linear infinite}.brand-motion-section h2{font-size:clamp(25px,3vw,36px);letter-spacing:-1px}.brand-motion-section p{color:var(--muted);max-width:540px;margin:10px auto 0}@keyframes brandFloat{50%{transform:translateY(-8px) scale(1.025)}}@keyframes brandGlow{50%{filter:drop-shadow(0 0 38px rgba(74,126,255,.62))}}@keyframes brandRing{to{transform:rotate(360deg)}}@keyframes sparkOrbit{to{transform:rotate(360deg) translateX(65px) rotate(-360deg)}}@media(prefers-reduced-motion:reduce){.brand-o,.brand-o:before,.brand-o:after,.brand-spark{animation:none}}
+
+/* Cinematic scroll presentation */
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0%,#101b32 0%,var(--bg) 55%);perspective:1000px}
+#film-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;background:rgba(255,255,255,.04)}
+#film-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 12px rgba(119,215,255,.65);transform-origin:left}
+.film-light{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;background:radial-gradient(ellipse at var(--lx,50%) var(--ly,40%),rgba(76,125,255,.22),transparent 42%);transition:opacity .4s}
+.hero{min-height:calc(100vh - 76px);padding-top:70px;padding-bottom:70px}
+.hero h1{font-size:clamp(50px,7.2vw,92px);letter-spacing:-4px}
+.hero .visual{transition:transform .2s ease-out}
+.hero .mock{transition:transform .25s ease-out,box-shadow .25s ease-out}
+.cinema-section{position:relative;transform:translateY(45px) scale(.985);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.cinema-section.in-view{opacity:1;transform:none}
+.section:before,.about-panel:before{content:"";position:absolute;pointer-events:none}
+.section{position:relative}
+.section h2,.about-panel h2{ text-wrap:balance}
+.tag{transition:letter-spacing .6s ease}
+.cinema-section.in-view .tag{letter-spacing:2.5px}
+.card,.plan,.point{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:hover,.plan:hover,.point:hover{transform:translateY(-7px)}
+.brand-motion-section{min-height:75vh;display:flex;align-items:center;justify-content:center;position:relative}
+.brand-motion-section .brand-o{animation-duration:5s}
+.brand-motion-section .brand-motion{transform:scale(var(--brand-scale,1));transition:transform .2s}
+.brand-motion-section:after{content:"";position:absolute;left:50%;top:50%;width:min(75vw,650px);height:min(75vw,650px);border-radius:50%;border:1px solid rgba(91,140,255,.05);transform:translate(-50%,-50%);pointer-events:none}
+.section.download-section{padding-top:100px;padding-bottom:100px}
+@media(prefers-reduced-motion:reduce){.cinema-section{opacity:1;transform:none;transition:none}.film-light{display:none}.hero .visual,.hero .mock{transition:none}}
 </style>
 </head>
-<body>
+<body><div id="film-progress" aria-hidden="true"><span></span></div><div class="film-light" aria-hidden="true"></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="mark">◈</span> OzentimeAV</a>
-<nav><a class="hide" href="#features">Protection</a><a class="hide" href="#downloads">Downloads</a><a class="hide" href="#about">Our approach</a><a class="hide" href="#trust">Transparency</a><a class="hide" href="#try">Try demo</a><a class="hide" href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Space</a><a class="btn small" href="#downloads">Download</a></nav>
+<nav><a class="hide" href="#features">Protection</a><a class="hide" href="#downloads">Downloads</a><a class="hide" href="#about">Our approach</a><a class="hide" href="#trust">Transparency</a><a class="hide" href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Space</a><a class="btn small" href="#downloads">Download</a></nav>
 </div></header>
 <main class="wrap" id="top">
 <section class="hero">
@@ -91,6 +117,43 @@ document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()
 
 
 
+
+// Cinematic scroll motion: section reveals, gentle parallax, ambient light, progress.
+(() => {
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const progress=document.querySelector('#film-progress span');
+ const light=document.querySelector('.film-light');
+ const scenes=document.querySelectorAll('main > section');
+ scenes.forEach((s,i)=>{if(!s.classList.contains('hero'))s.classList.add('cinema-section')});
+ if(!reduced){
+   const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in-view');}
+      else if(e.boundingClientRect.top>0){e.target.classList.remove('in-view');}
+   }),{threshold:.16});
+   scenes.forEach(s=>io.observe(s));
+ }
+ let ticking=false;
+ function update(){
+   const max=document.documentElement.scrollHeight-innerHeight;
+   progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+   const y=scrollY;
+   if(!reduced){
+     const heroVisual=document.querySelector('.hero .visual');
+     const heroMock=document.querySelector('.hero .mock');
+     if(heroVisual && y<innerHeight*1.2){
+       heroVisual.style.transform=`translateY(${Math.min(y*.08,60)}px)`;
+       heroMock.style.transform=`rotate(${1-y*.0015}deg) translateY(${Math.min(y*.045,30)}px)`;
+     }
+     const brand=document.querySelector('.brand-motion-section .brand-motion');
+     if(brand){brand.style.setProperty('--brand-scale',String(1+Math.min(y/5000,.12)))}
+     light.style.setProperty('--lx',((y*.07)%100)+'%');
+     light.style.setProperty('--ly',(35+(y*.025)%35)+'%');
+   }
+   ticking=false;
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+ window.addEventListener('resize',update);update();
+})();
 </script>
 </body>
 </html>
