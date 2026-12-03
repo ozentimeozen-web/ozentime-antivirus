@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="OzentimeAV — lightweight, straightforward antivirus protection for everyday computing.">
-<title>OzentimeAV — Security. Without the weight.</title>
+<meta name="theme-color" content="#080b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OzentimeAV — Security. Without the weight.">
+<meta property="og:description" content="Lightweight, straightforward antivirus protection for everyday computing.">
+<title>OzentimeAV | Lightweight Security Without the Weight</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -69,6 +74,18 @@ body{background:radial-gradient(ellipse at 50% 0%,#101b32 0%,var(--bg) 55%);pers
 @keyframes releaseSweep{0%,100%{opacity:.2;transform:translateX(-15%)}50%{opacity:.8;transform:translateX(15%)}}
 @media(max-width:640px){.release-inner{gap:9px;padding:13px 0}.release-copy{width:100%}}
 
+
+/* Combined brand identity: original shield emblem + animated O motif */
+.brand-mark{position:relative;overflow:visible;isolation:isolate;transition:transform .35s ease,box-shadow .35s ease}
+.brand-mark i{position:relative;z-index:2;color:#fff;font-size:17px;transition:transform .35s ease}
+.brand-mark:before{content:"";position:absolute;inset:-5px;border-radius:14px;border:1px solid rgba(119,215,255,.28);opacity:0;transform:scale(.78);transition:all .35s ease}
+.brand-mark .mark-orbit{position:absolute;inset:-3px;border:1px dashed rgba(119,215,255,.65);border-radius:14px;opacity:0;pointer-events:none}
+.logo:hover .brand-mark{transform:translateY(-2px) rotate(-5deg);box-shadow:0 0 28px rgba(91,140,255,.48)}
+.logo:hover .brand-mark:before{opacity:1;transform:scale(1.12)}
+.logo:hover .brand-mark .mark-orbit{opacity:1;animation:brandRing 7s linear infinite}
+.brand-motion-section .brand-o{cursor:default}
+.brand-motion-section .brand-o:hover{filter:drop-shadow(0 0 48px rgba(74,126,255,.78))}
+@media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark i,.brand-mark:before{transition:none}.logo:hover .brand-mark{transform:none}.logo:hover .brand-mark .mark-orbit{animation:none}}
 </style>
 
 <style>
@@ -109,16 +126,59 @@ details[open] .faq-a,details[open] .policy {display:block;animation:fadeOpen .25
 #film-progress span {width:100%;animation:scrollProgress linear both;animation-timeline:scroll(root)}
 @keyframes scrollProgress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.mock{animation:none}*{scroll-behavior:auto;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Deployment polish: responsive navigation, accessibility and refined surfaces */
+:root{color-scheme:dark}
+::selection{background:rgba(109,152,255,.35);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 14px;border-radius:10px;background:#fff;color:#101827;font-weight:800}
+.skip-link:focus{top:12px}
+.anchor-target{display:block;position:relative;top:-90px;visibility:hidden}
+header{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.nav{position:relative}
+nav a{transition:color .2s ease}
+.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--text);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.menu-toggle span{display:block;width:17px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:520px;height:520px;left:-220px;top:5%;border-radius:50%;background:radial-gradient(circle,rgba(69,111,225,.11),transparent 68%)}
+.mock{backdrop-filter:blur(16px)}
+.card,.plan,.point,.gui-highlight{backdrop-filter:blur(10px)}
+.plan.featured:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(111,157,255,.08),transparent 45%)}
+.release-banner{isolation:isolate}
+.faq-item:hover,.policy-details:hover{border-color:rgba(119,215,255,.25)}
+footer .logo{flex-shrink:0}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap}
+  .menu-toggle{display:flex;margin-left:auto}
+  nav{display:none;order:3;width:100%;padding:8px 0 18px;align-items:stretch;gap:4px;flex-direction:column}
+  nav.open{display:flex}
+  nav a:not(.btn){padding:10px 12px;border-radius:9px}
+  nav a:not(.btn):hover{background:rgba(255,255,255,.05)}
+  nav .btn{width:100%;margin-top:5px}
+  .hero{min-height:auto}
+  .brand-motion-section{min-height:55vh}
+}
+@media(max-width:420px){
+  h1{font-size:39px}
+  .release-title{font-size:14px}
+  .release-copy{font-size:12px}
+  .proof{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 
 </head>
-<body><div id="film-progress" aria-hidden="true"><span></span></div><div class="film-light" aria-hidden="true"></div>
+<body><a class="skip-link" href="#main-content">Skip to content</a><div id="film-progress" aria-hidden="true"><span></span></div><div class="film-light" aria-hidden="true"></div>
 <header><div class="wrap nav">
-<a class="logo" href="#top"><span class="mark">◈</span> OzentimeAV</a>
-<nav><a class="hide" href="#features">Protection</a><a class="hide" href="#downloads">Downloads</a><a class="hide" href="#about">Our approach</a><a class="hide" href="#trust">Transparency</a><a class="hide" href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Space</a><a class="btn small" href="#downloads">Download</a></nav>
+<a class="logo" href="#top"><span class="mark brand-mark"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i><span class="mark-orbit" aria-hidden="true"></span></span> OzentimeAV</a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+<nav id="primary-nav"><a href="#features">Protection</a><a href="#downloads">Downloads</a><a href="#about">Our approach</a><a href="#trust">Transparency</a><a href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener noreferrer">Space</a><a class="btn small" href="#downloads">Download</a></nav>
 </div></header>
-<section class="release-banner" aria-label="OzentimeAV 2.0 release update"><div class="wrap release-inner"><span class="release-pill">◈ VERSION 2.0</span><span class="release-title">Introducing Depth AI</span><span class="release-copy">A new coordination layer designed to correlate scan signals, streamline scanning and support more contextual threat assessment.</span><span class="release-date">UPDATED 30.11.2026</span></div></section>
-<main class="wrap" id="top">
+<section class="release-banner" aria-label="OzentimeAV 2.0 release update"><div class="wrap release-inner"><span class="release-pill">◈ VERSION 2.0</span><span class="release-title">Introducing Depth AI</span><span class="release-copy">A focused release update for the OzentimeAV experience.</span><span class="release-date">UPDATED 30.11.2026</span></div></section>
+<main class="wrap" id="top"><span id="main-content" class="anchor-target" tabindex="-1"></span>
 <section class="hero">
 <div>
 <div class="eyebrow"><span class="pulse"></span> Security designed to stay out of your way</div>
@@ -161,7 +221,38 @@ details[open] .faq-a,details[open] .policy {display:block;animation:fadeOpen .25
 
 <section class="policy-wrap" id="policy"><details class="policy-details"><summary class="policy-btn">Privacy & download policy <span class="policy-toggle">＋</span></summary><div class="policy"><h4>Your privacy</h4><p>OzentimeAV states that it respects user privacy. For questions about what information the software collects, stores or transmits, contact us directly for clarification.</p><h4>Updates</h4><p>New versions are published through the official website and updater where applicable. Review release information before updating.</p><h4>Authenticity and unauthorized copies</h4><p>Please do not modify or redistribute OzentimeAV without authorization. We reserve our rights concerning unauthorized copies and impersonation, subject to applicable law.</p><h4>Download from the official website</h4><p>For your safety, use the official website to download OzentimeAV. If you encounter a website impersonating OzentimeAV, please contact <a href="mailto:ozentimeozen@gmail.com">ozentimeozen@gmail.com</a>.</p></div></details></section>
 </main>
-<footer><div class="wrap foot"><a class="logo" href="#top"><span class="mark">◈</span> OzentimeAV</a><span>Lightweight protection for everyday computing.</span><div class="foot-links"><a href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Ozentime Space Operation</a><a href="#policy">Privacy & policy</a></div><span>© 2026 OzentimeAV</span></div></footer>
+<footer><div class="wrap foot"><a class="logo" href="#top"><span class="mark brand-mark"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i><span class="mark-orbit" aria-hidden="true"></span></span> OzentimeAV</a><span>Lightweight protection for everyday computing.</span><div class="foot-links"><a href="https://ozentimeozen-web.github.io/ozentime-space-operation/" target="_blank" rel="noopener">Ozentime Space Operation</a><a href="#policy">Privacy & policy</a></div><span>© 2026 OzentimeAV</span></div></footer>
+
+
+<script>
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation');
+      }
+    });
+  }
+  const year = document.querySelector('footer .foot > span:last-child');
+  if (year) year.textContent = `© ${new Date().getFullYear()} OzentimeAV`;
+})();
+</script>
 
 </body>
 </html>
