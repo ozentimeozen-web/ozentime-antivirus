@@ -342,10 +342,84 @@ footer .logo{flex-shrink:0}
 <section class="brand-motion-section" aria-label="Ozentime brand animation"><div class="wrap"><div class="brand-motion" aria-hidden="true"><div class="brand-o"></div><div class="brand-spark"></div></div><h2>Security. Without the weight.</h2><p>Focused protection. A lighter approach. Security designed to be accessible to everyone.</p></div></section>
 
 <section class="section download-section center" id="downloads"><div class="tag">Get OzentimeAV</div><h2>Choose your edition.</h2><p class="sub">Both editions are currently offered free. Review the edition details before downloading.</p>
+
+<style>
+/* Unified download card with expandable edition comparison */
+.download-choice-card{
+  max-width:980px;margin:0 auto;text-align:left;
+  padding:clamp(16px,3vw,30px);
+  border:1px solid rgba(120,157,235,.24);border-radius:26px;
+  background:linear-gradient(155deg,rgba(20,31,51,.96),rgba(10,17,29,.96));
+  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)
+}
+.edition-details{border:1px solid rgba(120,157,235,.20);border-radius:16px;background:rgba(7,13,24,.46);margin-bottom:22px;overflow:hidden}
+.edition-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;user-select:none}
+.edition-details summary::-webkit-details-marker{display:none}
+.edition-details summary strong{display:block;color:#eef4ff;font-size:15px}
+.edition-details summary small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.compare-toggle{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(91,140,255,.14);color:#a9c5ff;font-size:20px;transition:transform .2s}
+.edition-details[open] .compare-toggle{transform:rotate(45deg)}
+.edition-compare{padding:0 16px 16px;text-align:left}
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:rgba(12,19,32,.82)}
+.compare-table{width:100%;border-collapse:collapse;min-width:520px}
+.compare-table th,.compare-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+.compare-table thead th{background:rgba(95,132,255,.10);color:#eaf1ff;font-size:12px}
+.compare-table th:first-child,.compare-table td:first-child{text-align:left;width:48%}
+.compare-table th:not(:first-child),.compare-table td:not(:first-child){text-align:center;width:26%}
+.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table tbody td:first-child{color:#dce5f4;font-weight:600}
+.compare-table .yes{color:#78e6b2;font-weight:800}
+.compare-table .no-data{color:#aab6ca}
+.compare-note{font-size:11px;color:#8f9db4;margin:10px 2px 0;line-height:1.55}
+.download-choice-card .plans{max-width:none;gap:16px}
+.download-choice-card .plan{padding:24px}
+.download-choice-card .secondary-tool-note{margin-top:22px}
+@media(max-width:640px){
+ .download-choice-card{padding:13px;border-radius:20px}
+ .edition-details summary{padding:14px}
+ .edition-compare{padding:0 10px 12px}
+ .compare-table th,.compare-table td{padding:11px 10px;font-size:12px}
+ .download-choice-card .plans{grid-template-columns:1fr}
+ .download-choice-card .plan{padding:21px}
+}
+</style>
+<div class="download-choice-card">
+
+<details class="edition-details">
+  <summary>
+    <span><strong>Compare editions</strong><small>See all features side by side</small></span>
+    <span class="compare-toggle" aria-hidden="true">＋</span>
+  </summary>
+  <div class="edition-compare">
+<div class="compare-wrap" role="region" aria-label="OzentimeAV edition feature comparison" tabindex="0">
+    <table class="compare-table">
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">Standard<br><span style="font-weight:500;color:#aebbd1">Version 1.5 Pro</span></th><th scope="col">Pro<br><span style="font-weight:500;color:#aebbd1">Version 2.0</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>File scanning</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+        <tr><td>Process scanning</td><td class="yes">✓ Included</td><td class="yes">✓ Included</td></tr>
+        <tr><td>Heuristic checks</td><td class="yes">✓ Included</td><td class="no-data">Not specified</td></tr>
+        <tr><td>Threat file deletion</td><td class="yes">✓ Included</td><td class="no-data">Not specified</td></tr>
+        <tr><td>Depth AI coordination layer</td><td class="no-data">—</td><td class="yes">✓ Included</td></tr>
+        <tr><td>VPN utility</td><td class="no-data">—</td><td>Included<br><span style="font-size:11px;color:#aab6ca">Not encrypted</span></td></tr>
+        <tr><td>Protection from start</td><td class="no-data">—</td><td>Listed*</td></tr>
+        <tr><td>Operating-system support</td><td class="no-data">Check release notes</td><td>Windows 7–11<br>and Linux distributions*</td></tr>
+        <tr><td>Price</td><td>Free</td><td>Free</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="compare-note">“Not specified” means the current product information does not confirm that feature for that edition; it does not necessarily mean the feature is absent. *Confirm compatibility and feature availability in the relevant release notes. The VPN utility is not an encrypted VPN service.</p>
+</div>
+  </div>
+</details>
 <div class="plans">
 <article class="plan"><div class="plan-label">ESSENTIAL PROTECTION</div><h3>Standard</h3><div class="price">Free</div><p>Version 1.5 Pro. A user-mode heuristic scanner focused on essential scanning features and resource-conscious use.</p><ul><li>File and process scanning</li><li>Heuristic checks</li><li>Threat file deletion</li></ul><a class="btn" href="ozentime_download/ozentime1.5pro.exe" download>Download Standard →</a><div class="file">ozentime1.5pro.exe</div></article>
 <article class="plan featured"><span class="ribbon">FEATURE-RICH EDITION</span><div class="plan-label">ADDITIONAL FEATURES</div><h3>Pro</h3><div class="price">Free</div><p>Version 2.0 · Updated 30 November 2026. Introducing Depth AI coordination improvements. Listed support: Windows 7–11 and Linux distributions.</p><ul><li>Everything in Standard</li><li>AI engine with Depth coordination layer</li><li>VPN utility (not encrypted)</li><li>Protection from start*</li></ul><a class="btn" href="ozentime_download/OzentimeAV.exe" download>Download Pro →</a><a class="btn secondary" href="ozentime_download/OzentimeUpdater.exe" download>Download updater</a><div class="file">OzentimeAV.exe · OzentimeUpdater.exe</div></article>
-</div><div class="secondary-tool-note"><div class="note-icon">ⓘ</div><div><strong>Currently best used as a secondary security tool</strong><p>OzentimeAV is still evolving. For now, we recommend using it alongside your primary antivirus rather than relying on it as your sole security solution.</p></div></div><p style="color:var(--muted);font-size:12px;margin-top:22px">*Please verify operating-system compatibility and feature availability in the release notes. Feature descriptions are provided by OzentimeAV.</p></section>
+</div>
+<div class="secondary-tool-note"><div class="note-icon">ⓘ</div><div><strong>Currently best used as a secondary security tool</strong><p>OzentimeAV is still evolving. For now, we recommend using it alongside your primary antivirus rather than relying on it as your sole security solution.</p></div></div><p style="color:var(--muted);font-size:12px;margin-top:22px">*Please verify operating-system compatibility and feature availability in the release notes. Feature descriptions are provided by OzentimeAV.</p>
+</div>
+</section>
 <section class="section" id="about"><div class="about-panel"><div><div class="tag">Our philosophy</div><h2>We believe security software shouldn't become the problem.</h2><p>OzentimeAV is built around a simple idea: useful protection should be approachable, focused and mindful of the system it runs on. Our goal is to make reliable protection affordable and accessible to everyone—not just users who can afford expensive security software. We believe security should not be a luxury. We aim to keep OzentimeAV lean, understandable and approachable, without unnecessary complexity or barriers to protection.</p></div><div class="about-points"><div class="point"><div class="icon">ϟ</div><div><h3>Keep it lean</h3><p>We value a small footprint and a focused product over unnecessary extras.</p></div></div><div class="point"><div class="icon">◎</div><div><h3>Keep it understandable</h3><p>Security controls and information should be clear rather than overwhelming.</p></div></div><div class="point"><div class="icon">◇</div><div><h3>Trust through transparency</h3><p>We want users to know where they get the software and how updates are delivered.</p></div></div></div></div></section>
 <section class="section" id="trust"><div class="tag">Trust &amp; transparency</div><h2>Trust should be earned—not demanded.</h2><p class="sub">We want users to make informed decisions about the software they install. Our commitment is to be open about OzentimeAV, its downloads, its capabilities and its limitations.</p><div class="features"><article class="card"><div class="icon">↓</div><h3>Official downloads</h3><p>Download OzentimeAV and its updates through our official website. We encourage users to verify that they are getting authentic releases.</p></article><article class="card"><div class="icon">◌</div><h3>Honest about features</h3><p>We aim to describe what the product does clearly, without inflated claims, invented statistics or promises of perfect protection.</p></article><article class="card"><div class="icon">▤</div><h3>Evidence over claims</h3><p>As independent testing and verification become available, we intend to share the results transparently—including the context and limitations of those tests.</p></article><article class="card"><div class="icon">⌁</div><h3>Privacy clarity</h3><p>We want users to understand what information the software may collect, store or transmit. Consult our privacy information or contact us if something is unclear.</p></article><article class="card"><div class="icon">⚙</div><h3>Understand the product</h3><p>Release notes and product information should help users understand changes, compatibility and features before installing or updating.</p></article><article class="card"><div class="icon">✉</div><h3>Questions? Talk to us.</h3><p>We welcome questions, feedback and concerns. Contact us at <a href="mailto:ozentimeozen@gmail.com" style="color:var(--cyan);text-decoration:underline">ozentimeozen@gmail.com</a>.</p></article></div></section>
 
