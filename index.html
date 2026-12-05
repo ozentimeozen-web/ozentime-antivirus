@@ -168,6 +168,76 @@ footer .logo{flex-shrink:0}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Cinematic 3D laptop hero — keeps the existing OzentimeAV screenshot */
+.visual{perspective:1450px;perspective-origin:50% 48%;min-height:470px;isolation:isolate}
+.laptop-stage{position:relative;width:min(100%,540px);transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-17deg);will-change:transform;z-index:2;animation:laptopFullTurn 18s cubic-bezier(.45,0,.55,1) infinite}
+.laptop-device{position:relative;transform-style:preserve-3d;animation:laptopHeroFloat 7s ease-in-out infinite}
+.laptop-device .mock{width:100%;padding:13px 13px 15px;border-radius:19px 19px 12px 12px;background:linear-gradient(145deg,#263246 0%,#090e18 24%,#111b2b 72%,#05080e 100%);border:1px solid rgba(210,226,255,.42);box-shadow:0 42px 85px rgba(0,0,0,.55),0 0 0 1px rgba(105,157,255,.16),inset 0 1px 0 rgba(255,255,255,.25);transform:translateZ(13px);transform-origin:50% 100%;animation:none;overflow:hidden}
+.laptop-device .mock img{width:100%;min-height:230px;max-height:340px;object-fit:contain;border-radius:7px;background:#080d17;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+
+/* Real two-sided tablet: front screen and a separate solid grey rear face. */
+.tablet-shell{position:relative;width:100%;transform-style:preserve-3d}
+.laptop-device .tablet-shell>.mock{
+  position:relative;z-index:1;backface-visibility:hidden;
+  transform:translateZ(2px)
+}
+.tablet-back{
+  position:absolute;inset:0;z-index:0;box-sizing:border-box;
+  border-radius:19px 19px 12px 12px;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.62),transparent 58%),
+    linear-gradient(145deg,#e0e2e5 0%,#c7cbd0 35%,#aeb4bc 68%,#929aa5 100%);
+  border:2px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.78),inset 0 -18px 30px rgba(54,62,73,.22),0 24px 45px rgba(0,0,0,.25);
+  transform:rotateY(180deg) translateZ(2px);
+  backface-visibility:hidden;overflow:hidden
+}
+.tablet-back:before{
+  content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(76,84,95,.18);
+  background:radial-gradient(circle,rgba(255,255,255,.25),rgba(80,88,99,.08));
+}
+.tablet-back:after{
+  content:"OZENTIME";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);font-size:12px;letter-spacing:3px;
+  font-weight:800;color:rgba(65,73,84,.62)
+}
+.laptop-camera{position:absolute;top:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#101722;border:1px solid #46536a;z-index:3;transform:translateX(-50%)}
+.laptop-hinge{height:7px;width:96%;margin:-1px auto 0;background:linear-gradient(180deg,#7d8797,#222b3b 55%,#080c13);border-radius:0 0 5px 5px;transform:translateZ(4px)}
+.laptop-base{position:relative;height:17px;width:108%;margin:0 -4%;background:linear-gradient(180deg,#a8b2c1 0%,#566173 18%,#202a3a 56%,#080d16 100%);border:1px solid rgba(220,232,255,.3);border-radius:2px 2px 48% 48% / 2px 2px 85% 85%;transform:rotateX(62deg) translateY(-1px) translateZ(-7px);transform-origin:50% 0%;box-shadow:0 22px 28px rgba(0,0,0,.38)}
+.laptop-notch{position:absolute;top:1px;left:50%;width:17%;height:3px;transform:translateX(-50%);background:rgba(9,15,25,.52);border-radius:0 0 5px 5px}
+.visual .glow{width:470px;height:390px;filter:blur(28px);background:radial-gradient(ellipse,rgba(65,119,255,.32),rgba(48,180,220,.09) 48%,transparent 72%);animation:laptopGlow 6s ease-in-out infinite}
+.visual:after{content:"";position:absolute;z-index:0;width:76%;height:34px;left:12%;bottom:7%;border-radius:50%;background:rgba(0,0,0,.48);filter:blur(25px);transform:rotateX(70deg);pointer-events:none}
+.visual .float{z-index:4;backdrop-filter:blur(12px)}
+.visual .float.top{right:-18px;top:8%}
+.visual .float.bottom{left:-24px;bottom:12%}
+@keyframes laptopFullTurn{0%,12%{transform:rotateX(5deg) rotateY(-17deg)}50%{transform:rotateX(5deg) rotateY(163deg)}88%,100%{transform:rotateX(5deg) rotateY(343deg)}}
+@keyframes laptopHeroFloat{
+  0%,100%{transform:translateY(0) rotateZ(-.6deg)}
+  50%{transform:translateY(-13px) rotateZ(.6deg)}
+}
+@keyframes laptopGlow{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:900px){
+ .visual{min-height:420px}
+ .laptop-stage{width:min(100%,570px);transform:rotateX(4deg) rotateY(-10deg)}
+ .visual .float.top{right:0}.visual .float.bottom{left:0}
+}
+@media(max-width:640px){
+ .visual{min-height:310px;perspective:1000px}
+ .laptop-stage{width:94%;animation-name:laptopFullTurn;animation-duration:22s}
+ .laptop-device .mock{padding:9px 9px 11px;border-radius:13px 13px 8px 8px}.tablet-back{border-radius:13px 13px 8px 8px}
+ .laptop-device .mock img{min-height:155px;max-height:220px}
+ .laptop-base{height:12px}
+ .visual .float{font-size:10px;padding:8px 10px}
+ .visual .float.top{top:0;right:-3px}.visual .float.bottom{bottom:0;left:-3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .laptop-device,.visual .glow{animation:none}
+ .laptop-stage{animation:none;transform:rotateX(3deg) rotateY(-8deg)}
+}
+
 </style>
 
 </head>
@@ -189,13 +259,22 @@ footer .logo{flex-shrink:0}
 </div>
 <div class="visual">
     <div class="glow"></div>
-    <div class="mock">
-        <img src="ozentime.png" alt="OzentimeAV application interface"
-        onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#101b31,#18294a)';this.parentElement.style.minHeight='260px';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.insertAdjacentHTML('beforeend','<div style=\'padding:50px 20px;text-align:center;color:#c9d8f5\'><div style=\'font-size:48px;margin-bottom:15px\'>◈</div><strong>OzentimeAV</strong><div style=\'font-size:13px;margin-top:8px;color:#92a6c8\'>Your product screenshot goes here</div></div>')">
-
-        <div class="mock-caption">
-            <span>OzentimeAV</span>
-            <span class="status"><span class="dot"></span>Product preview</span>
+    <div class="laptop-stage" id="ozentimeLaptop">
+        <div class="laptop-device">
+          <div class="tablet-shell">
+            <div class="mock">
+                <div class="laptop-camera"></div>
+                <img src="ozentime.png" alt="OzentimeAV application displayed on a laptop screen"
+                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#101b31,#18294a)';this.parentElement.style.minHeight='260px';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.insertAdjacentHTML('beforeend','<div style=\'padding:50px 20px;text-align:center;color:#c9d8f5\'><div style=\'font-size:48px;margin-bottom:15px\'>◈</div><strong>OzentimeAV</strong><div style=\'font-size:13px;margin-top:8px;color:#92a6c8\'>Your product screenshot goes here</div></div>')">
+                <div class="mock-caption">
+                    <span>OzentimeAV</span>
+                    <span class="status"><span class="dot"></span>Product preview</span>
+                </div>
+            </div>
+            <div class="tablet-back" aria-hidden="true"></div>
+          </div>
+            <div class="laptop-hinge"></div>
+            <div class="laptop-base"><span class="laptop-notch"></span></div>
         </div>
     </div>
 
@@ -311,6 +390,9 @@ footer .logo{flex-shrink:0}
   if (year) year.textContent = `© ${new Date().getFullYear()} OzentimeAV`;
 })();
 </script>
+
+
+
 
 </body>
 </html>
